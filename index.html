@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Caisse Officielle LTD</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+}
+header{
+    background:#00ff88;
+    color:black;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+.container{
+    padding:30px;
+}
+button{
+    padding:12px 18px;
+    margin:8px;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:8px;
+    background:#00ff88;
+    font-weight:bold;
+}
+button:hover{
+    background:#00cc6a;
+}
+.box{
+    background:rgba(0,0,0,0.4);
+    padding:20px;
+    border-radius:15px;
+    margin:20px auto;
+    width:350px;
+}
+input{
+    padding:8px;
+    width:60px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>🛒 CAISSE OFFICIELLE LTD RP</header>
+
+<div class="container">
+
+<div class="box">
+<h3>Produits</h3>
+<button onclick="add(5)">Eau - 5$</button>
+<button onclick="add(15)">Sandwich - 15$</button>
+<button onclick="add(250)">Radio - 250$</button>
+<button onclick="add(10)">Cigarette - 10$</button>
+</div>
+
+<div class="box">
+<h3>Total Panier</h3>
+<h2><span id="total">0</span> $</h2>
+<button onclick="valider()">✅ Valider Vente</button>
+<button onclick="reset()">🔄 Reset</button>
+</div>
+
+<div class="box">
+<h3>Total Semaine</h3>
+<h2><span id="week">0</span> $</h2>
+
+<h4>Nombre de vendeurs :</h4>
+<input type="number" id="vendeurs" value="3">
+
+<br><br>
+<button onclick="calcul()">💰 Calculer Part</button>
+
+<h2>Part par vendeur : <span id="part">0</span> $</h2>
+</div>
+
+</div>
+
+<script>
+let total = 0;
+let totalWeek = 0;
+
+function add(prix){
+    total += prix;
+    document.getElementById("total").innerText = total;
+}
+
+function valider(){
+    totalWeek += total;
+    document.getElementById("week").innerText = totalWeek;
+    total = 0;
+    document.getElementById("total").innerText = 0;
+}
+
+function reset(){
+    total = 0;
+    document.getElementById("total").innerText = 0;
+}
+
+function calcul(){
+    let nb = document.getElementById("vendeurs").value;
+    let part = totalWeek / nb;
+    document.getElementById("part").innerText = part.toFixed(2);
+}
+</script>
+
+</body>
+</html>
